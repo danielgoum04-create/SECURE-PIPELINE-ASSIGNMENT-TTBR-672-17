@@ -1,11 +1,12 @@
-
 // Intentionally insecure example for Semgrep testing.
-// Do not use this pattern in a real application.
+// This fictional password is for coursework demonstration only.
 
-function processUserInput(userInput) {
-    return eval(userInput);
+const password = "DemoPassword123!";
+
+function authenticate(input) {
+    return input === password;
 }
 
 module.exports = {
-    processUserInput
+    authenticate
 };
