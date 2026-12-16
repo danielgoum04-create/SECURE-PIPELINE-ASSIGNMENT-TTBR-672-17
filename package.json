@@ -19,6 +19,6 @@
   },
   "homepage": "https://github.com/danielgoum04-create/SECURE-PIPELINE-ASSIGNMENT-TTBR-672-17#readme",
   "dependencies": {
-    "lodash": "^4.17.20"
+    "lodash": "^4.17.21"
   }
 }
