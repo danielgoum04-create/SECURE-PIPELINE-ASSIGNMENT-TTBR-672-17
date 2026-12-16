@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/danielgoum04-create/SECURE-PIPELINE-ASSIGNMENT-TTBR-672-17/issues"
   },
-  "homepage": "https://github.com/danielgoum04-create/SECURE-PIPELINE-ASSIGNMENT-TTBR-672-17#readme"
+  "homepage": "https://github.com/danielgoum04-create/SECURE-PIPELINE-ASSIGNMENT-TTBR-672-17#readme",
+  "dependencies": {
+    "lodash": "^4.17.20"
+  }
 }
