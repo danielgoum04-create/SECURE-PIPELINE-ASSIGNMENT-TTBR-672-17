@@ -12,7 +12,6 @@ jobs:
   gitleaks:
     name: Secret Scanning - Gitleaks
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,7 +26,6 @@ jobs:
   semgrep:
     name: SAST - Semgrep
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -49,13 +47,12 @@ jobs:
   trivy:
     name: SCA - Trivy
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -68,7 +65,6 @@ jobs:
   checkov:
     name: IaC - Checkov
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
