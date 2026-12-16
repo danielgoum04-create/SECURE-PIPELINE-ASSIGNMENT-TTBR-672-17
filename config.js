@@ -1,8 +1,7 @@
+// Secure configuration using an environment variable.
+// No hardcoded credentials.
 
-// Intentionally vulnerable configuration for Gitleaks testing.
-// This is a publicly documented dummy key, NOT a real credential.
-
-const AWS_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE";
+const AWS_ACCESS_KEY = process.env.AWS_KEY;
 
 module.exports = {
     AWS_ACCESS_KEY
