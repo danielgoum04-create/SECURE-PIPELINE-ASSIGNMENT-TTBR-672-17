@@ -12,10 +12,28 @@ resource "aws_s3_bucket_public_access_block" "assignment_bucket_access" {
   restrict_public_buckets = true
 }
 
-# Create a KMS key for encryption
+# Get the current AWS account identity
+data "aws_caller_identity" "current" {}
+
+# Create a KMS key with an explicit security policy
 resource "aws_kms_key" "assignment_bucket_key" {
   description         = "KMS key for assignment S3 bucket"
   enable_key_rotation = true
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "EnableAccountAdministration"
+        Effect = "Allow"
+        Principal = {
+          AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
+        }
+        Action   = "kms:*"
+        Resource = "*"
+      }
+    ]
+  })
 }
 
 # Encrypt the bucket using AWS KMS
