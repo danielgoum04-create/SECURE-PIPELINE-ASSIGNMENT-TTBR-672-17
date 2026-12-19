@@ -1,6 +1,10 @@
 # Separate S3 bucket for access logs
 resource "aws_s3_bucket" "logging_bucket" {
   bucket = "ttbr-672-17-security-demo-logs"
+
+  # Checkov exception: AWS S3 server access log destination
+  # buckets require SSE-S3 (AES256), not SSE-KMS.
+  #checkov:skip=CKV_AWS_145:AWS server access log destination requires SSE-S3
 }
 
 # Block all public access to the logging bucket
@@ -14,7 +18,6 @@ resource "aws_s3_bucket_public_access_block" "logging_bucket_access" {
 }
 
 # Enable AES256 encryption for the logging bucket
-# AWS server access log destination buckets require SSE-S3.
 resource "aws_s3_bucket_server_side_encryption_configuration" "logging_bucket_encryption" {
   bucket = aws_s3_bucket.logging_bucket.id
 
