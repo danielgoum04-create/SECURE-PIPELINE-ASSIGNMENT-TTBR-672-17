@@ -13,7 +13,8 @@ resource "aws_s3_bucket_public_access_block" "logging_bucket_access" {
   restrict_public_buckets = true
 }
 
-# Enable encryption for the logging bucket
+# Enable AES256 encryption for the logging bucket
+# AWS server access log destination buckets require SSE-S3.
 resource "aws_s3_bucket_server_side_encryption_configuration" "logging_bucket_encryption" {
   bucket = aws_s3_bucket.logging_bucket.id
 
@@ -57,4 +58,29 @@ resource "aws_s3_bucket_logging" "assignment_bucket_logging" {
   bucket        = aws_s3_bucket.assignment_bucket.id
   target_bucket = aws_s3_bucket.logging_bucket.id
   target_prefix = "access-logs/"
+}
+
+# Enable versioning for the logging bucket
+resource "aws_s3_bucket_versioning" "logging_bucket_versioning" {
+  bucket = aws_s3_bucket.logging_bucket.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+# Add lifecycle management to the logging bucket
+resource "aws_s3_bucket_lifecycle_configuration" "logging_bucket_lifecycle" {
+  bucket = aws_s3_bucket.logging_bucket.id
+
+  rule {
+    id     = "abort-incomplete-uploads"
+    status = "Enabled"
+
+    filter {}
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+  }
 }
