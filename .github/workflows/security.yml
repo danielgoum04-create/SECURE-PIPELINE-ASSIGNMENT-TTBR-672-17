@@ -135,7 +135,7 @@ jobs:
       - soft_security_gate
     steps:
       - name: Run OWASP ZAP Baseline Scan
-        uses: zaproxy/action-baseline@v0.12.0
+        uses: zaproxy/action-baseline@v0.15.0
         with:
           target: 'https://example.com'
           allow_issue_writing: false
