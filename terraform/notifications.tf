@@ -3,7 +3,8 @@
 # ==========================================================
 
 resource "aws_sqs_queue" "primary_s3_events" {
-  name = "ttbr-672-17-primary-s3-events"
+  name                    = "ttbr-672-17-primary-s3-events"
+  sqs_managed_sse_enabled = true
 }
 
 # Allow the two primary S3 buckets to send events to SQS
@@ -80,8 +81,9 @@ resource "aws_s3_bucket_notification" "logging_events" {
 # ==========================================================
 
 resource "aws_sqs_queue" "replica_s3_events" {
-  provider = aws.replica
-  name     = "ttbr-672-17-replica-s3-events"
+  provider                = aws.replica
+  name                    = "ttbr-672-17-replica-s3-events"
+  sqs_managed_sse_enabled = true
 }
 
 # Allow the two replica S3 buckets to send events to SQS
